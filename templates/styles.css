@@ -1,0 +1,535 @@
+/* Base Variables (Light Mode Default) */
+:root {
+  --color-primary: #333;
+  --color-secondary: #f4f4f4;
+  --color-tertiary: #fff;
+  /* Background */
+  --color-accent: #007bff;
+  --color-border: #ddd;
+  --color-ai-bubble: #e0f7fa;
+  --color-user-bubble: #f0f0f0;
+  --color-link: #0056b3;
+  --color-loading: #4CAF00;
+  --color-text: #333;
+  --color-code-bg: #e9ecef;
+  --color-thinking-text: #6c757d;
+  /* Muted text for thinking box */
+  --color-thinking-bg: #e9ecef;
+  /* Light background for thinking box */
+
+  /* New: Define space reservation for the send button */
+  --send-button-space: 0px;
+  --send-button-padding: 10px 20px;
+  /* From #send-button CSS */
+  --send-button-margin: 10px;
+  /* Margin between input and button */
+}
+
+/* Dark Mode Override */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-primary: #f0f0f0;
+    /* Text */
+    --color-secondary: #2c2c2c;
+    /* Sidebar/Input Area */
+    --color-tertiary: #1e1e1e;
+    /* Background */
+    --color-accent: #8ab4f8;
+    /* A bright, accessible blue */
+    --color-border: #444;
+    --color-ai-bubble: #2a3d46;
+    --color-user-bubble: #3c3c3c;
+    --color-link: #79a6fe;
+    --color-loading: #a8e6cf;
+    --color-text: #f0f0f0;
+    --color-code-bg: #3c3c3c;
+    --color-thinking-text: #bbb;
+    --color-thinking-bg: #444;
+  }
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-tertiary);
+  color: var(--color-text);
+  display: flex;
+  height: 100vh;
+  /* Hide body overflow/scrollbar */
+  overflow: hidden;
+}
+
+/* ---------------- DEFAULT SCROLLBAR REMOVAL HACKS ---------------- */
+/* Hides the default body scrollbar */
+/* For Webkit (Chrome, Safari, newer Edge) */
+body::-webkit-scrollbar {
+  display: none;
+  width: 0 !important;
+}
+
+/* For Firefox */
+body {
+  scrollbar-width: none;
+}
+
+/* For IE and older Edge */
+body {
+  -ms-overflow-style: none;
+}
+
+/* --------------------------------------------------------- */
+
+/* ---------------- MODERN SCROLLBAR STYLING ---------------- */
+/* Applies to .chat-window and .sidebar-content */
+
+/* For Webkit (Chrome, Safari, newer Edge) */
+.chat-window::-webkit-scrollbar,
+.sidebar-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chat-window::-webkit-scrollbar-track,
+.sidebar-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-window::-webkit-scrollbar-thumb,
+.sidebar-content::-webkit-scrollbar-thumb {
+  /* Subtle gray thumb */
+  background-color: rgba(150, 150, 150, 0.4);
+  border-radius: 4px;
+}
+
+.chat-window::-webkit-scrollbar-thumb:hover,
+.sidebar-content::-webkit-scrollbar-thumb:hover {
+  /* Slightly more visible on hover */
+  background-color: rgba(150, 150, 150, 0.6);
+}
+
+/* For Firefox: Use the standard property for subtle scrollbar */
+.chat-window,
+.sidebar-content {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(150, 150, 150, 0.4) transparent;
+}
+
+/* --------------------------------------------------------- */
+
+
+/* ---------------- Sidebar (Left) ---------------- */
+.sidebar {
+  width: 250px;
+  background-color: var(--color-secondary);
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: hidden;
+  flex-shrink: 0;
+}
+
+.sidebar-content {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 15px;
+}
+
+.sidebar h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 1.1em;
+  color: var(--color-primary);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 8px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar a,
+.sidebar span {
+  display: block;
+  padding: 8px;
+  text-decoration: none;
+  color: var(--color-text);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-size: 0.9em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar a:hover,
+.sidebar span:hover {
+  background-color: var(--color-border);
+}
+
+.sidebar a.active {
+  background-color: var(--color-accent);
+  color: var(--color-tertiary);
+}
+
+.sidebar-footer {
+  padding: 15px;
+  border-top: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+#clear-history-button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background-color: #dc3545;
+  /* A clear color for clearing/reset */
+  color: var(--color-tertiary);
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-weight: 500;
+}
+
+#clear-history-button:hover {
+  background-color: #c82333;
+}
+
+/* ---------------- Main Chat Area ---------------- */
+.main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+header {
+  padding: 15px;
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-tertiary);
+  flex-shrink: 0;
+}
+
+.chat-window {
+  flex-grow: 1;
+  /* This is the area that *should* scroll */
+  overflow-y: auto;
+  padding: 20px;
+  scroll-behavior: smooth;
+}
+
+/* >>> NEW: Centering and Padding for Large Screens <<< */
+@media (min-width: 1200px) {
+  .chat-window {
+    /* Add extra horizontal padding to prevent the scrollbar from touching the screen edge */
+    padding: 20px 10%;
+  }
+
+  .message-container {
+    /* Constrain the message width and center the block */
+    max-width: 800px;
+    margin: 0 auto;
+    /* Override the block centering to ensure text aligns left */
+    text-align: left;
+  }
+}
+
+/* >>> END NEW CSS <<< */
+
+
+/* Vertically centers the input and the button */
+.chat-input-area {
+  border-top: 1px solid var(--color-border);
+  padding: 15px;
+  background-color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  /* New: Use position relative for absolute positioning of button */
+  position: relative;
+}
+
+#user-input {
+  flex-grow: 1;
+  padding: 10px 15px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 1em;
+  resize: none;
+  /* Removed margin-right to allow it to grow to full width */
+  margin-right: 0;
+  background-color: var(--color-tertiary);
+  color: var(--color-text);
+  overflow-y: hidden;
+  transition: padding-right 0.2s ease-out;
+  /* Smooth padding transition */
+
+  /* Dynamically controlled padding, initially small or 0 */
+  padding-right: 15px;
+
+  /* Box model fix for full width input: */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#send-button {
+  /* Position the button absolutely within the chat-input-area */
+  position: absolute;
+  right: 15px;
+  /* Matches the padding of the chat-input-area */
+
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--color-accent);
+  color: var(--color-tertiary);
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-weight: 500;
+  white-space: nowrap;
+  z-index: 10;
+  /* Ensure button is on top of textarea */
+
+  /* Align button vertically with input area's flex setting */
+  align-self: center;
+  /* Default alignment */
+
+  /* Initial GSAP properties for hidden state */
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+  /* Block clicks when hidden */
+}
+
+#send-button:hover {
+  background-color: var(--color-link);
+}
+
+#send-button:disabled {
+  background-color: #6c757d;
+  cursor: not-allowed;
+}
+
+/* ---------------- Chat Bubbles ---------------- */
+.message-container {
+  margin-bottom: 20px;
+  /* Reset max-width for smaller screens */
+  max-width: 100%;
+}
+
+.user-message-header,
+.ai-message-header {
+  font-size: 0.85em;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.user-message-header {
+  color: var(--color-primary);
+}
+
+.ai-message-header {
+  color: var(--color-accent);
+}
+
+.message-bubble {
+  padding: 15px;
+  border-radius: 8px;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.user-bubble {
+  background-color: var(--color-user-bubble);
+  border: 1px solid var(--color-border);
+}
+
+.ai-bubble {
+  background-color: var(--color-ai-bubble);
+  border: 1px solid var(--color-accent);
+}
+
+/* ---------------- Markdown & Syntax Highlighting ---------------- */
+.ai-bubble pre {
+  background-color: var(--color-code-bg);
+  color: var(--color-text);
+  padding: 15px;
+  border-radius: 6px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.ai-bubble code {
+  font-family: 'Consolas', 'Monaco', 'Andale Mono', 'Ubuntu Mono', monospace;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+
+.ai-bubble p>code,
+.ai-bubble li>code {
+  background-color: var(--color-code-bg);
+  color: var(--color-text);
+}
+
+.ai-bubble pre code {
+  background: none;
+  padding: 0;
+}
+
+/* ---------------- "Show Thinking" Toggle & GSAP Setup ---------------- */
+.thinking-toggle {
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+
+.thinking-toggle button {
+  /* Pill button style */
+  background-color: var(--color-thinking-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-link);
+  text-decoration: none;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8em;
+  font-weight: 600;
+  transition: background-color 0.2s, color 0.2s;
+  margin-top: 5px;
+}
+
+.thinking-toggle button:hover {
+  background-color: var(--color-link);
+  color: var(--color-tertiary);
+}
+
+.thinking-box {
+  background-color: var(--color-thinking-bg);
+  color: var(--color-thinking-text);
+  border: 1px solid var(--color-border);
+  padding: 0 10px;
+  border-radius: 4px;
+  font-style: italic;
+  font-size: 0.9em;
+  margin-top: 8px;
+  /* GSAP initial state */
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+  display: block;
+}
+
+/* ---------------- File List Sidebar ---------------- */
+.file-list-container {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid var(--color-border);
+}
+
+.file-list-container h4 {
+  font-size: 1em;
+  margin-bottom: 10px;
+}
+
+.file-list {
+  font-size: 0.8em;
+  color: var(--color-text);
+  position: relative;
+}
+
+.file-list li {
+  padding: 4px 0;
+  margin-bottom: 0;
+  border-bottom: 1px dotted var(--color-border);
+  cursor: default;
+  position: relative;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-list li:last-child {
+  border-bottom: none;
+}
+
+/* Tooltip Styles */
+.file-list li::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%) translateX(10px);
+  padding: 5px 10px;
+  background: var(--color-primary);
+  color: var(--color-tertiary);
+  border-radius: 4px;
+  font-size: 0.75em;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s, visibility 0.2s;
+  pointer-events: none;
+  min-width: 150px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  white-space: pre-wrap;
+  line-height: 1.4;
+}
+
+.file-list li:hover::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* End Tooltip Styles */
+
+/* ---------------- AI Output Loading Animation ---------------- */
+.ai-loading {
+  padding: 15px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  color: var(--color-accent);
+  font-size: 1em;
+  visibility: hidden;
+}
+
+.dot-container {
+  display: flex;
+  align-items: center;
+  margin-left: 10px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  margin: 0 4px;
+  background-color: var(--color-accent);
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulse 1s infinite ease-in-out both;
+}
+
+.dot:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.dot:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+@keyframes pulse {
+
+  0%,
+  80%,
+  100% {
+    transform: scale(0);
+  }
+
+  40% {
+    transform: scale(1);
+  }
+}

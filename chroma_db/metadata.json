@@ -1,0 +1,93 @@
+{
+  "files": {
+    "2leg_strategy.md": {
+      "chunks": 11,
+      "type": "Markdown",
+      "hash": "90bdb3f57895d536bb42a905521621688c9498ecf0169bc2410605f6a47fd84d",
+      "last_updated": "2025-10-18T12:18:04.598447"
+    },
+    "4leg_strategy.md": {
+      "chunks": 11,
+      "type": "Markdown",
+      "hash": "204b4ca44754e12425e8d6f8799428f5f99558a8f87875293aa7a970638e0485",
+      "last_updated": "2025-10-18T12:18:04.598447"
+    },
+    "6leg_strategy.md": {
+      "chunks": 11,
+      "type": "Markdown",
+      "hash": "df1fea32b64cf42a7fce11af0238fa3a61a20fc1df3025f777a26f0e0155468a",
+      "last_updated": "2025-10-18T12:18:04.598447"
+    },
+    "charting_bridge.md": {
+      "chunks": 9,
+      "type": "Markdown",
+      "hash": "87c0e42aebce4c61f15dade193f9ff1c015bca270c097ff21de5eb61ea9b7430",
+      "last_updated": "2025-10-18T12:18:04.598447"
+    },
+    "custom_trade.md": {
+      "chunks": 8,
+      "type": "Markdown",
+      "hash": "522154a584116d40025e7abfad5d72644981b05ae9723e382e144041d8392f83",
+      "last_updated": "2025-10-18T12:18:04.598447"
+    },
+    "indicator.md": {
+      "chunks": 10,
+      "type": "Markdown",
+      "hash": "db29124ddd6b5801d5696bcf1ea73dfaa88af07215f8ccf1f5d083cbce68e663",
+      "last_updated": "2025-10-18T12:18:04.598447"
+    },
+    "scalping.md": {
+      "chunks": 12,
+      "type": "Markdown",
+      "hash": "07d3e2f11d1fd20c6396456e8a51042ea7c80520bc10389b2eb86fa62c66f7c2",
+      "last_updated": "2025-10-18T12:18:04.598447"
+    },
+    "multi_leg_strategy.md": {
+      "chunks": 11,
+      "type": "Markdown",
+      "hash": "2da968945e115017b2e6a63d14236ff6cebfbc07100202780ab0c0f6217f420c",
+      "last_updated": "2025-10-18T12:18:04.598447"
+    },
+    "marketmaya_userguide_firstDraft.md": {
+      "chunks": 41,
+      "type": "Markdown",
+      "hash": "4d0890fa6e724411090fd041cc77356096f37cc0ef5c862c784b86685866e7de",
+      "last_updated": "2025-10-18T12:18:04.598447"
+    }
+  },
+  "total_chunks": 124,
+  "file_chunk_count": {
+    "2leg_strategy.md": 11,
+    "4leg_strategy.md": 11,
+    "6leg_strategy.md": 11,
+    "charting_bridge.md": 9,
+    "custom_trade.md": 8,
+    "indicator.md": 10,
+    "scalping.md": 12,
+    "multi_leg_strategy.md": 11,
+    "marketmaya_userguide_firstDraft.md": 41
+  },
+  "file_types": {
+    "2leg_strategy.md": "Markdown",
+    "4leg_strategy.md": "Markdown",
+    "6leg_strategy.md": "Markdown",
+    "charting_bridge.md": "Markdown",
+    "custom_trade.md": "Markdown",
+    "indicator.md": "Markdown",
+    "scalping.md": "Markdown",
+    "multi_leg_strategy.md": "Markdown",
+    "marketmaya_userguide_firstDraft.md": "Markdown"
+  },
+  "file_hashes": {
+    "2leg_strategy.md": "90bdb3f57895d536bb42a905521621688c9498ecf0169bc2410605f6a47fd84d",
+    "4leg_strategy.md": "204b4ca44754e12425e8d6f8799428f5f99558a8f87875293aa7a970638e0485",
+    "6leg_strategy.md": "df1fea32b64cf42a7fce11af0238fa3a61a20fc1df3025f777a26f0e0155468a",
+    "charting_bridge.md": "87c0e42aebce4c61f15dade193f9ff1c015bca270c097ff21de5eb61ea9b7430",
+    "custom_trade.md": "522154a584116d40025e7abfad5d72644981b05ae9723e382e144041d8392f83",
+    "indicator.md": "db29124ddd6b5801d5696bcf1ea73dfaa88af07215f8ccf1f5d083cbce68e663",
+    "scalping.md": "07d3e2f11d1fd20c6396456e8a51042ea7c80520bc10389b2eb86fa62c66f7c2",
+    "multi_leg_strategy.md": "2da968945e115017b2e6a63d14236ff6cebfbc07100202780ab0c0f6217f420c",
+    "marketmaya_userguide_firstDraft.md": "4d0890fa6e724411090fd041cc77356096f37cc0ef5c862c784b86685866e7de"
+  },
+  "last_modified": "2025-10-18T12:18:04.598447"
+}

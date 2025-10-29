@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarketMaya AI Trading Copilot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    :root {
+      --primary: #4361ee;
+      --primary-dark: #3a56d4;
+      --secondary: #7209b7;
+      --background: #f8f9fa;
+      --card-bg: #ffffff;
+      --text-primary: #212529;
+      --text-secondary: #6c757d;
+      --border: #e0e0e0;
+      --success: #4cc9f0;
+      --warning: #f72585;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--background);
+      color: var(--text-primary);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .header h1 {
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+
+    .stats-container {
+      background-color: var(--card-bg);
+      border-radius: 10px;
+      padding: 1rem;
+      margin: 1rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .stat-card {
+      background-color: #f0f4ff;
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-top: 0.3rem;
+    }
+
+    .chat-container {
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .chat-history {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .message {
+      max-width: 80%;
+      padding: 1rem 1.5rem;
+      border-radius: 18px;
+      line-height: 1.5;
+      position: relative;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .user-message {
+      background-color: var(--primary);
+      color: white;
+      align-self: flex-end;
+      border-bottom-right-radius: 5px;
+    }
+
+    .ai-message {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      align-self: flex-start;
+      border-bottom-left-radius: 5px;
+    }
+
+    .think-box {
+      background-color: #fff9db;
+      border: 1px dashed #ffd43b;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-top: 0.8rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .think-box:hover {
+      background-color: #fff3bf;
+    }
+
+    .think-content {
+      display: none;
+      margin-top: 0.5rem;
+      padding: 0.8rem;
+      background-color: #fffde7;
+      border-radius: 8px;
+      font-family: monospace;
+      white-space: pre-wrap;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .think-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #e67700;
+    }
+
+    .input-container {
+      display: flex;
+      gap: 0.8rem;
+      padding: 1.5rem 0;
+    }
+
+    .message-input {
+      flex: 1;
+      padding: 1rem 1.5rem;
+      border-radius: 50px;
+      border: 1px solid var(--border);
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .message-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+    }
+
+    .send-button {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      width: 50px;
+      height: 50px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.3s;
+    }
+
+    .send-button:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+      justify-content: center;
+    }
+
+    .action-button {
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      border: none;
+      background-color: white;
+      color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .action-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .thinking {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-secondary);
+      font-style: italic;
+      padding: 1rem;
+    }
+
+    .dot-flashing {
+      position: relative;
+      width: 10px;
+      height: 10px;
+      border-radius: 5px;
+      background-color: var(--text-secondary);
+      color: var(--text-secondary);
+      animation: dotFlashing 1s infinite linear alternate;
+      animation-delay: 0.5s;
+    }
+
+    .dot-flashing::before,
+    .dot-flashing::after {
+      content: '';
+      display: inline-block;
+      position: absolute;
+      top: 0;
+      width: 10px;
+      height: 10px;
+      border-radius: 5px;
+      background-color: var(--text-secondary);
+      color: var(--text-secondary);
+      animation: dotFlashing 1s infinite alternate;
+    }
+
+    .dot-flashing::before {
+      left: -15px;
+      animation-delay: 0s;
+    }
+
+    .dot-flashing::after {
+      left: 15px;
+      animation-delay: 1s;
+    }
+
+    @keyframes dotFlashing {
+      0% {
+        background-color: var(--text-secondary);
+      }
+
+      50%,
+      100% {
+        background-color: rgba(108, 117, 125, 0.2);
+      }
+    }
+
+    .markdown-content {
+      line-height: 1.6;
+    }
+
+    .markdown-content h1,
+    .markdown-content h2,
+    .markdown-content h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--primary-dark);
+    }
+
+    .markdown-content p {
+      margin-bottom: 1rem;
+    }
+
+    .markdown-content ul,
+    .markdown-content ol {
+      margin-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .markdown-content li {
+      margin-bottom: 0.5rem;
+    }
+
+    .markdown-content code {
+      background-color: #f1f3f5;
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+
+    .markdown-content pre {
+      background-color: #2b2b2b;
+      color: #f8f8f2;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+
+    .markdown-content pre code {
+      background: none;
+      padding: 0;
+    }
+
+    .markdown-content blockquote {
+      border-left: 4px solid var(--primary);
+      padding-left: 1rem;
+      margin-left: 0;
+      color: var(--text-secondary);
+      font-style: italic;
+    }
+
+    .markdown-content a {
+      color: var(--secondary);
+      text-decoration: none;
+    }
+
+    .markdown-content a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <h1><i class="fas fa-robot"></i> MarketMaya AI Trading Copilot</h1>
+    <div>AI-Powered Trading Assistant</div>
+  </div>
+
+  <div class="stats-container">
+    <h2>Knowledge Base Statistics</h2>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="total-files">0</div>
+        <div class="stat-label">Documents Loaded</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="total-chunks">0</div>
+        <div class="stat-label">Data Chunks</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="file-types">-</div>
+        <div class="stat-label">File Types</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-container">
+    <div class="chat-history" id="chat-history">
+      <div class="message ai-message">
+        <div class="markdown-content">
+          Hello! I'm your MarketMaya AI Trading Copilot. Ask me anything about trading strategies, indicators, or market
+          analysis.
+        </div>
+      </div>
+    </div>
+
+    <div class="input-container">
+      <input type="text" class="message-input" id="message-input" placeholder="Ask about trading strategies...">
+      <button class="send-button" id="send-button">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+
+    <div class="action-buttons">
+      <button class="action-button" id="clear-history">
+        <i class="fas fa-trash-alt"></i> Clear Chat History
+      </button>
+      <button class="action-button" id="refresh-stats">
+        <i class="fas fa-sync-alt"></i> Refresh Statistics
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // DOM Elements
+    const chatHistory = document.getElementById('chat-history');
+    const messageInput = document.getElementById('message-input');
+    const sendButton = document.getElementById('send-button');
+    const clearHistoryBtn = document.getElementById('clear-history');
+    const refreshStatsBtn = document.getElementById('refresh-stats');
+    const totalFilesEl = document.getElementById('total-files');
+    const totalChunksEl = document.getElementById('total-chunks');
+    const fileTypesEl = document.getElementById('file-types');
+
+    // Load statistics on page load
+    window.addEventListener('DOMContentLoaded', loadStats);
+
+    // Send message on button click
+    sendButton.addEventListener('click', sendMessage);
+
+    // Send message on Enter key
+    messageInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') sendMessage();
+    });
+
+    // Clear chat history
+    clearHistoryBtn.addEventListener('click', clearChatHistory);
+
+    // Refresh statistics
+    refreshStatsBtn.addEventListener('click', loadStats);
+
+    // Load knowledge base statistics
+    async function loadStats() {
+      try {
+        const response = await fetch('/api/stats');
+        const stats = await response.json();
+
+        totalFilesEl.textContent = stats.total_files;
+        totalChunksEl.textContent = stats.total_chunks;
+
+        const types = [...new Set(Object.values(stats.file_types))];
+        fileTypesEl.textContent = types.join(', ') || '-';
+      } catch (error) {
+        console.error('Error loading stats:', error);
+      }
+    }
+
+    // Send user message to backend
+    async function sendMessage() {
+      const message = messageInput.value.trim();
+      if (!message) return;
+
+      // Add user message to chat
+      addMessageToChat(message, 'user');
+      messageInput.value = '';
+
+      // Show thinking indicator
+      const thinkingEl = showThinkingIndicator();
+
+      try {
+        const response = await fetch('/api/chat', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({message})
+        });
+
+        const data = await response.json();
+
+        // Remove thinking indicator
+        chatHistory.removeChild(thinkingEl);
+
+        if (data.success) {
+          addMessageToChat(data.answer, 'ai');
+        } else {
+          addMessageToChat(`Error: ${data.error}`, 'ai');
+        }
+      } catch (error) {
+        // Remove thinking indicator
+        chatHistory.removeChild(thinkingEl);
+        addMessageToChat('Failed to get response. Please try again.', 'ai');
+        console.error('Error:', error);
+      }
+    }
+
+    // Add message to chat display
+    function addMessageToChat(content, sender) {
+      const messageEl = document.createElement('div');
+      messageEl.classList.add('message');
+      messageEl.classList.add(sender === 'user' ? 'user-message' : 'ai-message');
+
+      if (sender === 'ai') {
+        // Process markdown content
+        messageEl.innerHTML = `<div class="markdown-content">${marked.parse(content)}</div>`;
+
+        // Add think box if content contains thinking process
+        if (content.includes('
+')) { const thinkBox = createThinkBox(content); messageEl.appendChild(thinkBox); } } else { messageEl.textContent = content; }
+
+        chatHistory.appendChild(messageEl);
+        chatHistory.scrollTop = chatHistory.scrollHeight;
+      }
+
+      // Create expandable think box
+      function createThinkBox(content) {
+        const thinkBox = document.createElement(&#39; div &#39;);
+        thinkBox.classList.add(&#39; think - box &#39;);
+
+        // Extract thinking content (between first and second triple backticks)
+        const parts = content.split(&#39;
+
+        ');
+        if (parts.length >= 3) {
+          const thinkingContent = parts[1];
+
+          thinkBox.innerHTML = `
+                    <div class="think-header">
+                        <i class="fas fa-lightbulb"></i>
+                        <strong>AI Thinking Process</strong>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="think-content">${thinkingContent}</div>
+                `;
+
+          const thinkContent = thinkBox.querySelector('.think-content');
+          const thinkHeader = thinkBox.querySelector('.think-header');
+
+          thinkHeader.addEventListener('click', () => {
+            const isExpanded = thinkContent.style.display === 'block';
+            thinkContent.style.display = isExpanded ? 'none' : 'block';
+            const icon = thinkHeader.querySelector('.fa-chevron-down');
+            icon.className = isExpanded ? 'fas fa-chevron-down' : 'fas fa-chevron-up';
+          });
+        }
+
+        return thinkBox;
+      }
+
+      // Show thinking indicator
+      function showThinkingIndicator() {
+        const thinkingEl = document.createElement('div');
+        thinkingEl.classList.add('thinking');
+        thinkingEl.innerHTML = `
+                <div class="dot-flashing"></div>
+                <span>MarketMaya is thinking...</span>
+            `;
+        chatHistory.appendChild(thinkingEl);
+        chatHistory.scrollTop = chatHistory.scrollHeight;
+        return thinkingEl;
+      }
+
+      // Clear chat history
+      async function clearChatHistory() {
+        try {
+          await fetch('/api/clear_history', {method: 'POST'});
+          chatHistory.innerHTML = `
+                    <div class="message ai-message">
+                        <div class="markdown-content">
+                            Chat history cleared. How can I assist you today?
+                        </div>
+                    </div>
+                `;
+        } catch (error) {
+          console.error('Error clearing history:', error);
+        }
+      }
+  </script>
+</body>
+
+</html>
